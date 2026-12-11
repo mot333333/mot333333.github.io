@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ольга Ромес — интерьерный дизайн</title>
+<meta name="description" content="Ольга Ромес — интерьерный дизайнер. Избранные проекты.">
+<style>
+/* Design plan: one quiet screen. Project names in large light serif; touching a name lowers a vertical curtain that reveals its photograph in a single window; the page tint follows the project. Clicking opens a calm project page that also arrives like a curtain. */
+:root{--bone:#EDEAE4;--stone:#E2DED6;--ink:#2B2926;--muted:#8A857C;--line:#CFCAC0;--tint:#EDEAE4;
+--serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;--sans:'Manrope','Helvetica Neue',Arial,sans-serif;color-scheme:light}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-garamond-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-garamond-cyrillic-300-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/manrope-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bone)}
+body{margin:0;background:var(--tint);transition:background-color 1.1s ease;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,3vh,30px) clamp(20px,4vw,64px);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand img{height:clamp(34px,4.6vh,46px);width:auto;filter:brightness(.62)}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.lang{display:flex;gap:6px;align-items:center;letter-spacing:.2em}
+.lang button{padding:6px 3px;color:var(--muted);border-bottom:1px solid transparent}
+.lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lang span{color:var(--line)}
+.linkline{position:relative;padding:6px 0}
+.linkline::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.linkline:hover::after{transform:scaleX(1)}
+
+/* ---------- home ---------- */
+.home{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4vw;padding:clamp(90px,13vh,130px) clamp(20px,5vw,84px) clamp(70px,10vh,100px)}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:3.4em minmax(0,1fr) 8.5em;align-items:baseline;width:100%;padding:.55em 0;opacity:.3;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.item.on{opacity:1;transform:translateX(clamp(8px,1.1vw,20px))}
+.item .no{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:500}
+.item .nm{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.9vw,46px);line-height:1.12;letter-spacing:-.01em;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.item .nm>span{display:inline-block;position:relative}
+.item .nm>span::after{content:"";position:absolute;left:0;right:0;bottom:.14em;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.item.on .nm>span::after{transform:scaleX(1)}
+.item .tg{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-left:1em;white-space:nowrap;text-align:right}
+.mpic{display:none}
+.menu-btn{display:none}
+.wname,.wk-top,.wk-name{display:none}
+.prog{opacity:0;position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.9);transform-origin:left;transform:scaleX(0);z-index:9999;pointer-events:none}
+#menu{position:fixed;inset:0;z-index:60;background:var(--bone);display:none;overflow:hidden;padding:clamp(18px,3vh,30px) 20px 26px;flex-direction:column;justify-content:space-between}
+#menu .menu-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+#menu .menu-bg img{width:min(110vw,760px);max-height:80svh;object-fit:contain;opacity:.09}
+#menu .mrow,#menu .mlinks,#menu .mfoot{position:relative;z-index:1}
+#menu .mrow{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;min-height:44px}
+#menu .mlinks{display:flex;flex-direction:column;gap:clamp(6px,2svh,18px)}
+#menu .mlinks button{display:grid;grid-template-columns:44px 1fr;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:clamp(38px,11.5vw,60px);line-height:1.12;letter-spacing:-.015em;padding:.08em 0}
+#menu .mlinks i{font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:500}
+#menu .mfoot{display:flex;flex-direction:column;gap:18px;font-size:13px}
+#menu .mc{display:flex;flex-direction:column;gap:6px}
+#menu .mc a{color:var(--ink);text-decoration:none;font-variant-numeric:lining-nums}
+#menu .lang{font-size:11px;text-transform:uppercase;font-weight:500}
+.mnav{display:none}
+.win{isolation:isolate;position:relative;width:min(46vw,70vh);aspect-ratio:1/1;overflow:hidden;background:#d9d4ca;cursor:pointer}
+.pic{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;backface-visibility:hidden}
+.capline{position:absolute;left:0;right:0;bottom:calc(100% + 14px);display:none}
+.wincol{position:relative;display:flex;flex-direction:column;gap:14px}
+.cap{display:flex;justify-content:space-between;gap:20px;font-size:12px;line-height:1.5;color:var(--muted);min-height:3em}
+.cap b{font-weight:500;color:var(--ink);letter-spacing:.14em;text-transform:uppercase;font-size:11px;white-space:nowrap}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;padding:clamp(16px,3vh,28px) clamp(20px,4vw,64px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+
+/* ---------- page overlay ---------- */
+#slab{position:fixed;inset:0;z-index:48;background:var(--stone);display:none}
+#page{position:fixed;inset:0;z-index:50;background:var(--bone);overflow-y:auto;overscroll-behavior:contain;display:none;will-change:transform}
+.pbar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,3vh,30px) clamp(20px,4vw,64px);background:linear-gradient(var(--bone) 55%,rgba(237,234,228,0))}
+.xbtn{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.xbtn i{position:relative;width:24px;height:12px}
+.xbtn i::before,.xbtn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xbtn i::before{top:3px}.xbtn i::after{bottom:3px}
+.xbtn:hover i::before{transform:translateX(4px)}.xbtn:hover i::after{transform:translateX(-4px)}
+.pin{opacity:1;transition:opacity .4s ease}
+.wrap{padding:0 clamp(20px,5vw,84px)}
+.phero{padding-top:clamp(26px,6vh,70px)}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 clamp(12px,2vh,22px)}
+.phero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,9.4vw,164px);line-height:.95;letter-spacing:-.022em;margin:0;max-width:11em}
+.meta3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:clamp(16px,3vw,48px);margin-top:clamp(30px,7vh,80px)}
+.meta3 div{border-top:1px solid var(--line);padding-top:12px}
+.meta3 small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.meta3 span{font-size:14px}
+.pcover{margin:clamp(34px,8vh,90px) 0 0;overflow:hidden}
+.pcover img,.fig img{width:100%;height:auto}
+.ptext{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px);padding:clamp(60px,14vh,160px) 0}
+.ptext h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,56px);line-height:1.05;letter-spacing:-.01em;margin:0}
+.ptext .tx{max-width:34em}
+.ptext p{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.6vw,25px);line-height:1.42;margin:0 0 1.1em}
+.ptext p.lede{font-size:clamp(22px,2.1vw,34px);line-height:1.25}
+.grid{display:flex;flex-direction:column;gap:clamp(18px,3vw,44px);padding-bottom:clamp(60px,12vh,140px)}
+.fig{overflow:hidden}
+.fig.l{width:72%;align-self:flex-start}.fig.r{width:72%;align-self:flex-end}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);align-items:start}
+.pair .fig{width:100%}
+.pnext{display:block;border-top:1px solid var(--line);padding:clamp(34px,8vh,90px) 0 clamp(60px,12vh,130px)}
+.pnext small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.pnext .big{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7vw,120px);line-height:1;letter-spacing:-.02em;display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pnext:hover .big{transform:translateX(clamp(8px,1.4vw,26px))}
+.crow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(18px,3vw,48px);margin-top:clamp(40px,9vh,100px);padding-bottom:clamp(60px,12vh,140px)}
+.crow div{border-top:1px solid var(--line);padding-top:12px}
+.crow small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.crow span{font-family:var(--serif);font-size:clamp(22px,2vw,30px);font-weight:300}
+.crow span{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.endbar button{white-space:nowrap}
+.crow a{color:inherit;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.2,.7,.2,1);padding-bottom:2px}
+.crow a:hover,.crow a:focus-visible{background-size:100% 1px}
+.crow .mails{display:flex;flex-direction:column;gap:4px;font-size:clamp(18px,1.55vw,24px);overflow-wrap:anywhere}
+.crow .mails a{align-self:flex-start}
+.crow span.pend{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.fig.rv img,.pcover.rv img{transform:scale(1.07);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.fig.rv.in img,.pcover.rv.in img{transform:scale(1)}
+
+.pr-rows{margin-top:clamp(40px,8vh,90px)}
+.pr-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,70px);border-top:1px solid var(--line);padding:clamp(22px,4vh,44px) 0}
+.pr-row:last-child{border-bottom:1px solid var(--line)}
+.pr-row h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,76px);line-height:1;margin:0;letter-spacing:-.015em}
+.pr-row p{margin:0;font-family:var(--serif);font-size:clamp(19px,1.6vw,25px);line-height:1.4;max-width:30em}
+.statement{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.6vw,78px);line-height:1;letter-spacing:-.02em;margin:0;max-width:12em}
+.intro{max-width:34em;margin:clamp(26px,5vh,54px) 0 0;font-family:var(--serif);font-size:clamp(20px,1.9vw,30px);line-height:1.35}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(50px,10vh,120px)}
+.nums div{border-top:1px solid var(--line);padding-top:14px}
+.nums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(52px,7vw,120px);line-height:1.15;letter-spacing:-.03em;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;padding-bottom:.1em}
+.nums span{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);max-width:20em}
+.steps{list-style:none;margin:clamp(30px,6vh,70px) 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:70px 1fr;align-items:baseline;gap:16px;padding:clamp(16px,3vh,30px) 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{font-size:11px;letter-spacing:.18em;font-weight:500;color:var(--muted)}
+.steps span{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,64px);line-height:1.04}
+.sec2{padding-bottom:clamp(60px,12vh,140px)}
+.prow{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.prow:last-child{border-bottom:1px solid var(--line)}
+.prow b{font-family:var(--serif);font-weight:300;font-size:32px}
+.prow p{margin:0;font-size:17px;max-width:36em}
+.prow.soft p{color:var(--muted)}
+
+/* ---------- scrolling part ---------- */
+.below{position:relative;z-index:6;background:var(--bone);padding:0 clamp(20px,5vw,84px)}
+.sec{padding:clamp(80px,16vh,190px) 0 0}
+.sec .kick{margin-bottom:clamp(16px,3vh,30px)}
+.band{margin:clamp(60px,12vh,150px) calc(-1 * clamp(20px,5vw,84px)) 0;height:clamp(260px,64vh,760px);overflow:hidden;background:#d9d4ca}
+.band img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.07);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.band.in img{transform:scale(1)}
+.works{display:flex;flex-direction:column;gap:clamp(70px,14vh,170px);margin-top:clamp(36px,7vh,80px)}
+.wk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:end;color:inherit;text-decoration:none;cursor:pointer}
+.wk:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.wk:nth-child(even) .wk-pic{order:2}
+.wk-pic{overflow:hidden;aspect-ratio:3/2;background:#d9d4ca}
+.wk-pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .wk-pic img{transform:scale(1.0)}
+.wk-meta small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.wk-meta h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.015em;margin:12px 0 14px}
+.wk-meta p{margin:0 0 18px;max-width:22em;color:var(--muted);font-size:14px}
+.wk-meta b{font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.steps li{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}
+.steps em{font-style:normal;color:var(--muted);font-size:15px;max-width:26em}
+.endbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding:22px 0 30px;margin-top:clamp(20px,4vh,40px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.endbar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 3px;cursor:pointer}
+.foot .cue{position:absolute;left:50%;transform:translateX(-50%)}
+.top.sc{background:linear-gradient(var(--tint) 58%,rgba(237,234,228,0))}
+.sec,.below section{scroll-margin-top:60px}
+
+.apr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);align-items:start}
+.apr-head{position:sticky;top:clamp(90px,14vh,150px)}
+.apr-head .statement{max-width:11em}
+.ap{display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,1fr);gap:clamp(10px,2vw,30px);padding:clamp(26px,5vh,54px) 0;border-top:1px solid var(--line)}
+.ap:first-child{border-top:0;padding-top:0}
+.ap-n{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,64px);line-height:1;color:var(--muted)}
+.ap h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.6vw,58px);line-height:1.02;letter-spacing:-.015em;margin:0 0 16px}
+.ap p{margin:0 0 22px;max-width:34em;font-size:16px;line-height:1.65}
+.ap small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;max-width:40em}
+.ap li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.ap-go{font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 4px;margin:clamp(14px,3vh,30px) 0 0 clamp(64px,8vw,130px);cursor:pointer;color:var(--ink)}
+/* ---------- narrow screens ---------- */
+@media (max-width:899px){
+  .home{display:flex;flex-direction:column;align-items:stretch;gap:clamp(14px,2.4svh,26px);padding:clamp(70px,10svh,90px) 20px 28px;min-height:100svh}
+  .wincol{display:flex;order:-1}
+  .win{width:100%;height:clamp(240px,45svh,440px);aspect-ratio:auto;touch-action:pan-y}
+  .cap{min-height:0}
+  .item{opacity:.3;grid-template-columns:2.2em minmax(0,1fr) auto;row-gap:0;padding:.42em 0}
+  .item.on{opacity:1;transform:none}
+  .item .nm{font-size:clamp(22px,3.5svh,30px)}
+  .item .tg{grid-column:auto;padding:0 0 0 .8em;font-size:10px}
+  .mpic{display:none}
+  .menu-btn{display:inline-block}
+  .win::after{content:"";position:absolute;inset:0;z-index:9997;pointer-events:none;background:linear-gradient(to top,rgba(20,16,12,.46),rgba(20,16,12,0) 52%)}
+  .wname{display:block;position:absolute;left:18px;right:18px;bottom:20px;z-index:9998;color:#fff;pointer-events:none}
+  .wname small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.88;margin-bottom:6px}
+  .wname b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,10vw,48px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 1px 20px rgba(0,0,0,.28)}
+  .wk-pic{position:relative}
+  .wk-pic img{opacity:calc(.28 + .72 * var(--f,1))}
+  .wk-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(20,16,12,.5),rgba(20,16,12,0) 55%);opacity:calc(var(--f,1))}
+  .wk-name{display:block;position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(32px,9.4vw,44px);line-height:1.02;letter-spacing:-.01em;pointer-events:none;opacity:calc((var(--f,1) - .5) * 2);text-shadow:0 1px 20px rgba(0,0,0,.28)}
+  .wk-top{display:inline-flex;align-items:center;position:absolute;left:14px;top:14px;z-index:3;padding:9px 13px;background:rgba(237,234,228,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;cursor:pointer;opacity:calc(.2 + .8 * var(--f,1))}
+  .wk-meta h3{display:none}
+  .nav [data-go]{display:none}
+  .ptext{grid-template-columns:1fr}
+  .fig.l,.fig.r{width:100%}
+  .pair{grid-template-columns:1fr}
+  .pr-row{grid-template-columns:1fr}
+  .wk{grid-template-columns:1fr!important;gap:16px}
+  .wk:nth-child(even) .wk-pic{order:0}
+  .wk-pic{aspect-ratio:4/3}
+  .works{gap:clamp(44px,8svh,80px)}
+  .apr{grid-template-columns:1fr}
+  .apr-head{position:static}
+  .ap ul{grid-template-columns:1fr}
+  .ap-go{margin-left:0}
+  .steps li{grid-template-columns:44px 1fr}
+  .steps em{grid-column:2}
+  .foot .cue{display:none}
+  .foot{display:none}
+  .top{background:linear-gradient(var(--tint) 62%,rgba(237,234,228,0));padding-bottom:26px}
+}
+.top .nav{transition:opacity .55s ease,transform .55s ease}
+.top.hid .nav{opacity:0;transform:translateY(-10px);pointer-events:none}
+.top .brand{transition:opacity .55s ease,transform .55s ease}
+.top.hid .brand{opacity:0;transform:translateY(-10px);pointer-events:none}
+.top.hid{background:none!important}
+.top.bone{background:linear-gradient(var(--bone) 74%,rgba(237,234,228,0))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Ольга Ромес"><img src="assets/img/logo-or.png" alt="OR" width="900" height="544"></a>
+  <nav class="nav">
+    <div class="lang" role="group" aria-label="Язык / Language"><button data-lang="ru" aria-pressed="true">RU</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="linkline hide-s" data-go="s-works" data-t="works">Проекты</button>
+    <button class="linkline hide-s" data-go="s-about" data-t="about">О студии</button>
+    <button class="linkline hide-s" data-go="s-press" data-t="press">Публикации</button>
+    <button class="linkline" data-go="s-contact" data-t="contact">Контакты</button>
+    <button class="linkline menu-btn" id="menuBtn" type="button" data-t="menu">Меню</button>
+  </nav>
+</header>
+
+<main class="home" id="home">
+  <div class="listcol"><ul class="list" id="list"></ul>
+    <div class="mnav"><button data-go="s-about" data-t="about">О студии</button><button data-go="s-press" data-t="press">Публикации</button><button data-go="s-contact" data-t="contact">Контакты</button></div></div>
+  <div class="wincol" id="wincol">
+    <div class="win" id="win" aria-label="Фото проекта"></div>
+    <div class="cap" id="cap"><span id="capT"></span><b id="capB" data-t="view">Смотреть →</b></div>
+  </div>
+</main>
+
+<div class="below" id="below"></div>
+
+<div class="foot"><span data-t="foot1">Ольга Ромес · Интерьерный дизайн</span><span class="cue" data-t="scroll">Листайте ↓</span><span data-t="foot2">Санкт-Петербург</span></div>
+
+
+<div id="menu" aria-hidden="true">
+  <div class="menu-bg" aria-hidden="true"><img src="assets/img/logo-or.png" alt="" width="900" height="544"></div>
+  <div class="mrow"><span></span><button id="menuClose" type="button" data-t="close">Закрыть</button></div>
+  <nav class="mlinks">
+    <button type="button" data-mgo="s-works"><i>01</i><span data-t="works">Проекты</span></button>
+    <button type="button" data-mgo="s-about"><i>02</i><span data-t="about">О студии</span></button>
+    <button type="button" data-mgo="s-press"><i>03</i><span data-t="press">Публикации</span></button>
+    <button type="button" data-mgo="s-contact"><i>04</i><span data-t="contact">Контакты</span></button>
+  </nav>
+  <div class="mfoot">
+    <div class="mc"><a href="tel:+79052275202">+7 905 227-52-02</a><a href="mailto:olgaromes@gmail.com">olgaromes@gmail.com</a><a href="https://www.instagram.com/olgaromes" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="lang" role="group" aria-label="Язык / Language"><button data-lang="ru" aria-pressed="true">RU</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</div>
+
+<div id="slab"></div>
+<div id="page" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="pbar"><a class="brand" href="#" id="pbrand" aria-label="Ольга Ромес"><img src="assets/img/logo-or.png" alt="OR" width="900" height="544"></a>
+    <button class="xbtn" id="pclose"><span data-t="close">Закрыть</span><i></i></button></div>
+  <div class="pin" id="pin"><div class="wrap" id="pbody"></div></div>
+</div>
+
+<script src="assets/js/gsap.min.js"></script>
+<script>
+(function(){
+  var doc=document,root=doc.documentElement,body=doc.body;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var wide=window.matchMedia('(min-width:900px)');
+  var I='assets/img/';
+
+  /* ------------------------------------------------ texts */
+  var T={
+    ru:{tomain:'На главную ↑',menu:'Меню',works:'Проекты',scroll:'Листайте ↓',up:'Наверх ↑',rights:'Ольга Ромес · Интерьерный дизайн',contact:'Контакты',about:'О студии',press:'Публикации',close:'Закрыть',view:'Смотреть →',foot1:'Ольга Ромес · Интерьерный дизайн',foot2:'Санкт-Петербург',
+        type:'Тип',year:'Год',team:'Команда',next:'Следующий проект',cta:'Расскажите о вашем проекте',cp:'Телефон',ct:'Telegram',cm:'Почта',ci:'Instagram',cc:'Город',ccv:'Санкт-Петербург',pend:'Будет добавлен',ck:'Контакты'},
+    en:{tomain:'Main page ↑',menu:'Menu',works:'Projects',scroll:'Scroll ↓',up:'Back to top ↑',rights:'Olga Romes · Interior design',contact:'Contact',about:'About',press:'Press',close:'Close',view:'View →',foot1:'Olga Romes · Interior design',foot2:'Saint Petersburg',
+        type:'Type',year:'Year',team:'Team',next:'Next project',cta:'Tell us about your project',cp:'Phone',ct:'Telegram',cm:'Email',ci:'Instagram',cc:'City',ccv:'Saint Petersburg',pend:'To be added',ck:'Contact'}
+  };
+  /* ------------------------------------------------ projects */
+  var MIR_RU=['Пространство квартиры выглядит элегантно и статусно, но при этом остаётся живым и удобным для повседневной жизни. Неоклассика в сердце Петербурга — это тонкая игра между архитектурным наследием города и легкостью современного ритма. В этом интерьере мотивы архитектуры Феодоровского собора — его плавные арки и ритм сводов — оживают в деталях, становясь естественным продолжением пространства. Мы создавали гармоничную среду, где чистота линий и безупречный порядок дарят чувство спокойствия, позволяя архитектуре не доминировать, а нежно обрамлять вашу жизнь.',
+    'В этом проекте мне хотелось вдохнуть в него едва уловимую душу русского стиля — не через прямолинейные декорации, а через глубокую связь с традицией и осязаемую фактуру. Это проявилось в благородной палитре, где классическая сдержанность встречается с глубокими, согревающими оттенками. Мы использовали теплые, почти храмовые тона: насыщенный марсала и бархатистую вишню. Эти цвета не перегружают пространство, а создают внутри него особый эмоциональный центр, наполняя комнаты ощущением тишины, достоинства и уютной камерности.',
+    'Работая над проектом, я стремилась поймать тот самый неуловимый петербургский свет, который мягко скользит по изгибам арок и замирает в глубине комнат. Мне хотелось, чтобы интерьер ощущался как единое, дышащее полотно: где теплый блеск золотых акцентов встречается с глубиной вишневых нюансов, а ритмичный паркет и изысканные силуэты светильников создают ощущение бесконечной эстетики. Это пространство, где каждый метр пропитан созерцательностью, а современный комфорт вплетен в канву городской истории так деликатно, что грань между домом и великим городом за окном почти стирается.'];
+  var MIR_EN=['The apartment looks elegant and prestigious, yet it stays alive and comfortable for everyday life. Neoclassicism in the heart of Saint Petersburg is a delicate play between the architectural heritage of the city and the lightness of the modern rhythm. In this interior, motifs from the architecture of the Feodorovsky Cathedral, its flowing arches and the rhythm of its vaults, come alive in the details and become a natural continuation of the space. We created a harmonious setting where clean lines and impeccable order bring a sense of calm, letting the architecture not dominate but gently frame your life.',
+    'In this project I wanted to breathe in a barely perceptible soul of the Russian style, not through literal decoration but through a deep bond with tradition and tangible texture. It shows in a noble palette where classical restraint meets deep, warming shades. We used warm, almost temple-like tones: rich marsala and velvety cherry. These colours do not overload the space; they create a special emotional centre inside it and fill the rooms with a sense of quiet, dignity and cosy intimacy.',
+    'While working on the project I tried to catch that elusive Petersburg light that slides softly along the curves of the arches and fades in the depth of the rooms. I wanted the interior to feel like one breathing canvas: where the warm shine of golden accents meets the depth of cherry nuances, and the rhythmic parquet and refined silhouettes of the lights create a feeling of endless aesthetics. It is a space where every metre is steeped in contemplation, and modern comfort is woven into the fabric of the city’s history so delicately that the line between home and the great city outside the window almost disappears.'];
+  var P=[
+   {id:'bel',tint:'#E5E0D7',pos:'50% 50%',cover:'bel/bel14.jpg',hero:'bel/bel01.jpg',
+    n:{ru:'Белоостров',en:'Beloostrov'},tag:{ru:'2025',en:'2025'},
+    cap:{ru:'Загородный дом в Белоострове',en:'Country house in Beloostrov'},
+    type:{ru:'Загородный дом',en:'Country house'},year:'2025',team:{ru:'Дизайнер: Ольга Ромес · Визуализации: Дарья Дерягина',en:'Design: Olga Romes · Visualisation: Daria Deryagina'},
+    lede:{ru:'Просторный дом с панорамными окнами, деревянными балками и тёплым светом.',en:'A spacious house with panoramic windows, timber beams and warm light.'},
+    g:[['p','bel/bel07.jpg','bel/bel09.jpg'],['f','bel/bel02.jpg'],['l','bel/bel03.jpg'],['r','bel/bel04.jpg'],['f','bel/bel05.jpg'],['l','bel/bel06.jpg'],['r','bel/bel08.jpg'],['p','bel/bel11.jpg','bel/bel12.jpg'],['f','bel/bel10.jpg'],['p','bel/bel13.jpg','bel/bel14.jpg']]},
+   {id:'mir',tint:'#E8DFDC',pos:'52% 50%',cover:'mir/mir-kitchen-a.jpg',hero:'mir/mir-kitchen-a.jpg',
+    n:{ru:'ЖК «Мир»',en:'Mir'},tag:{ru:'Неоклассика',en:'Neoclassic'},
+    cap:{ru:'Квартира в ЖК «Мир»',en:'Apartment in the “Mir” residential complex'},
+    type:{ru:'Квартира',en:'Apartment'},year:'',team:{ru:'Дизайнер: Ольга Ромес',en:'Design: Olga Romes'},
+    h2:{ru:'Элегантная классика в ЖК «Мир»',en:'Elegant classic in the “Mir” residential complex'},text:{ru:MIR_RU,en:MIR_EN},
+    g:[['p','mir/mir-living-blue.jpg','mir/mir-living-burgundy.jpg'],['r','mir/mir-entry-a.jpg'],['l','mir/mir-hall-a.jpg'],['r','mir/mir-kitchen-b.jpg'],['l','mir/mir-bedroom-a.jpg'],['r','mir/mir-bedroom-b.jpg'],['p','mir/mir-bath-burgundy.jpg','mir/mir-bath-blue.jpg'],['l','mir/mir-study.jpg'],['p','mir/mir-loggia.jpg','mir/mir-utility.jpg']]},
+   {id:'sc',tint:'#E4E1DC',pos:'50% 60%',cover:'sc/sc1.jpg',hero:'sc/sc1.jpg',
+    n:{ru:'Сердце Столицы',en:'Heart of the Capital'},tag:{ru:'',en:''},
+    cap:{ru:'Квартира в ЖК «Сердце Столицы»',en:'Apartment in the “Heart of the Capital” residential complex'},
+    type:{ru:'Квартира',en:'Apartment'},year:'',team:{ru:'Дизайнер: Ольга Ромес',en:'Design: Olga Romes'},
+    g:[['f','sc/sc2.jpg'],['f','sc/sc3.jpg']]},
+   {id:'mb',tint:'#EAE1D5',pos:'50% 50%',cover:'old/mb1.jpg',hero:'old/mb1.jpg',
+    n:{ru:'Мадонна Бенуа',en:'Madonna Benois'},tag:{ru:'2024',en:'2024'},
+    cap:{ru:'Квартира в ЖК «Мадонна Бенуа»',en:'Apartment in the Madonna Benois residential complex'},
+    type:{ru:'Квартира',en:'Apartment'},year:'2024',team:{ru:'Дизайнер: Ольга Ромес · Визуализации: Дарья Дерягина',en:'Design: Olga Romes · Visualisation: Daria Deryagina'},
+    lede:{ru:'Тёплая палитра, латунь и мягкие линии мебели.',en:'A warm palette, brass and the soft lines of the furniture.'},
+    g:[['f','old/mb2.jpg'],['l','old/mb3.jpg'],['r','old/mb4.jpg']]},
+   {id:'fr',tint:'#EADDDC',pos:'50% 50%',cover:'old/fr1.jpg',hero:'old/fr1.jpg',
+    n:{ru:'Фурштатская',en:'Furshtatskaya'},tag:{ru:'2023',en:'2023'},
+    cap:{ru:'Двухуровневая квартира на Фурштатской',en:'Two-level apartment on Furshtatskaya street'},
+    type:{ru:'Квартира',en:'Apartment'},year:'2023',team:{ru:'Дизайнеры: Ольга Ромес, Юлия Марасова · Визуализации: Дарья Дерягина',en:'Design: Olga Romes, Yulia Marasova · Visualisation: Daria Deryagina'},
+    lede:{ru:'Глубокий бордовый, лепнина и хрусталь: классические мотивы в современном прочтении.',en:'Deep burgundy, plasterwork and crystal: classic motifs read in a modern way.'},
+    g:[['f','old/fr2.jpg'],['l','old/fr3.jpg'],['r','old/fr4.jpg'],['f','old/fr5.jpg']]},
+   {id:'id',tint:'#DEE4E0',pos:'50% 50%',cover:'old/id1.jpg',hero:'old/id1.jpg',
+    n:{ru:'ID Park Pobedy',en:'ID Park Pobedy'},tag:{ru:'2024',en:'2024'},
+    cap:{ru:'Квартира в ID Park Pobedy',en:'Apartment in ID Park Pobedy'},
+    type:{ru:'Квартира',en:'Apartment'},year:'2024',team:{ru:'Дизайнеры: Ольга Ромес, Юлия Марасова · Визуализации: Дарья Дерягина',en:'Design: Olga Romes, Yulia Marasova · Visualisation: Daria Deryagina'},
+    lede:{ru:'Изумрудная плитка, красные фасады и яркие акценты в спокойной оболочке.',en:'Emerald tile, red cabinetry and bright accents in a calm shell.'},
+    g:[['f','old/id2.jpg'],['l','old/id3.jpg'],['r','old/id4.jpg'],['f','old/id5.jpg']]}
+  ];
+
+  var A={
+    ru:{k:'О студии',h:'Интерьеры, в которых история стиля встречается с современной жизнью.',p:'Ольга Ромес — дизайнер интерьеров, основательница и руководитель собственной студии в Санкт-Петербурге. Выпускница Академии имени А. Л. Штиглица, где позже стала старшим преподавателем. В профессии более 12 лет.',
+      rows:[['Взгляд','Глубокий интерес к историческим стилям и их современному прочтению. Исследовательский подход, подкреплённый научными статьями.'],['Стиль','Современный интерьер с изысканными элементами ар-деко. Концепция всегда подстраивается под человека, который в нём живёт.'],['Вдохновение','История стилей и авторский метод, в котором теория сочетается с практикой.']],
+      nums:[['12+','лет в профессии'],['60+','реализованных проектов'],['35–1000','м²: от студий до арт-пространств']],
+      pk:'Подход',ps:'Полный цикл: от первой идеи до готового пространства.',steps:['Разработка концепции','Реализация проекта','Авторский надзор'],inc:'Что входит',go:'Обсудить проект →',
+        sp:['Знакомимся с вами, вашим образом жизни и привычками, изучаем объект. Затем предлагаем стилистику и планировку — так, чтобы вы увидели будущее пространство ещё до начала ремонта.','Превращаем утверждённую концепцию в точную документацию, чтобы каждому подрядчику было понятно, что и как делать. Подбираем материалы, мебель и свет.','Проект живёт на объекте: Ольга приезжает, проверяет работы, подсказывает и вносит корректировки, пока интерьер не будет собран так, как задумано.'],
+        sl:[['Знакомство и техническое задание','Обмеры и планировочные решения','Стилистика и подборка референсов','Визуализации ключевых помещений'],['Рабочие чертежи и схемы','Электрика, освещение, сантехника','Ведомости материалов и отделки','Комплектация мебелью и декором'],['Регулярные выезды на объект','Контроль качества и сроков','Решение вопросов с подрядчиками','Финальная расстановка и декор']]},
+    en:{k:'About',h:'Interiors where the history of style meets modern life.',p:'Olga Romes is an interior designer, the founder and head of her own studio in Saint Petersburg. A graduate of the Stieglitz Academy, where she later became a senior lecturer. More than 12 years in the profession.',
+      rows:[['Point of view','A deep interest in historical styles and their modern reading. A research approach backed by published articles.'],['Style','A contemporary interior with refined art-deco elements. The concept always adapts to the person who will live in it.'],['Inspiration','The history of styles, and an author’s method where theory meets practice.']],
+      nums:[['12+','years in the profession'],['60+','completed projects'],['35–1000','m², from studios to art spaces']],
+      pk:'Approach',ps:'The full cycle: from the first idea to the finished space.',steps:['Concept development','Project realisation','Author supervision'],inc:'What is included',go:'Discuss a project →',
+        sp:['We get to know you, your lifestyle and habits, and study the property. Then we propose the style and layout, so you can see the future space before the renovation begins.','We turn the approved concept into precise documentation, so every contractor knows what to do and how. We select materials, furniture and lighting.','The project comes to life on site: Olga visits, checks the work, advises and makes adjustments until the interior is assembled as intended.'],
+        sl:[['Briefing and technical brief','Measurements and space planning','Style direction and references','Visualisations of key rooms'],['Working drawings and schemes','Electrics, lighting, plumbing','Material and finish schedules','Furnishing and decor selection'],['Regular site visits','Quality and schedule control','Resolving questions with contractors','Final styling and decor']]}
+  };
+  var PR={ru:{k:'Публикации',h:'Публикации',rows:[['2025','Интервью в журнале о дизайне'],['—','Журналы, фестивали и обучение за рубежом: раздел дополним вместе с Ольгой.']]},
+          en:{k:'Press',h:'Press',rows:[['2025','Interview in a design magazine'],['—','Magazines, festivals and courses abroad: this section will be completed together with Olga.']]}};
+  var lang='ru';
+  try{var sv=localStorage.getItem('or2-lang');if(sv==='en')lang='en'}catch(e){}
+  function t(k){return T[lang][k]}
+  function pad(n){return (n<10?'0':'')+n}
+
+  /* ------------------------------------------------ home */
+  var list=doc.getElementById('list'),win=doc.getElementById('win'),capT=doc.getElementById('capT');
+  var items=[],pics=[],cur=-1,zTop=1;
+  P.forEach(function(p,i){
+    var li=doc.createElement('li'),b=doc.createElement('button');
+    b.className='item';b.type='button';
+    b.innerHTML='<span class="no">'+pad(i+1)+'</span><span class="nm"><span></span></span><span class="tg"></span><span class="mpic"><img alt="" loading="lazy" src="'+I+p.cover+'" style="object-position:'+p.pos+'"></span>';
+    li.appendChild(b);list.appendChild(li);items.push(b);
+    b.addEventListener('mouseenter',function(){if(wide.matches)show(i)});
+    b.addEventListener('focus',function(){if(wide.matches)show(i)});
+    b.addEventListener('click',function(){autoStop();if(!wide.matches&&i!==cur){show(i);return}openProject(i)});
+    var pc=doc.createElement('div');pc.className='pic';var im=doc.createElement('img');im.alt=p.cap.ru;im.src=I+p.cover;im.style.objectPosition=p.pos;
+    if(i>0)im.loading='lazy';pc.appendChild(im);pc.style.visibility='hidden';win.appendChild(pc);pics.push(pc);
+  });
+  var prog=doc.createElement('i');prog.className='prog';win.appendChild(prog);
+  var wname=doc.createElement('div');wname.className='wname';wname.innerHTML='<small></small><b></b>';win.appendChild(wname);
+  function setWname(i){wname.querySelector('small').textContent=[pad(i+1),P[i].tag[lang],(P[i].year&&P[i].year!==P[i].tag[lang]?P[i].year:'')].filter(Boolean).join(' · ');wname.querySelector('b').textContent=P[i].n[lang]}
+  function labels(){
+    P.forEach(function(p,i){var b=items[i];b.querySelector('.nm>span').textContent=p.n[lang];b.querySelector('.tg').textContent=p.tag[lang];b.querySelector('.mpic img').alt=p.cap[lang]});
+    if(cur>=0){capT.textContent=P[cur].cap[lang];setWname(cur)}
+    [].forEach.call(doc.querySelectorAll('[data-t]'),function(e){e.textContent=t(e.getAttribute('data-t'))});
+    doc.getElementById('capB').textContent=t('view');
+    root.lang=lang;
+    if(typeof renderBelow==='function'&&typeof below!=='undefined')renderBelow();
+    [].forEach.call(doc.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+  }
+  function show(i,first){
+    if(i===cur)return;
+    var prev=cur;cur=i;
+    items.forEach(function(b,k){b.classList.toggle('on',k===i)});
+    root.style.setProperty('--tint',P[i].tint);body.style.backgroundColor=P[i].tint;
+    var c=doc.getElementById('cap');
+    if(!reduce){gsap.to(capT,{opacity:0,duration:.25,onComplete:function(){capT.textContent=P[i].cap[lang];gsap.to(capT,{opacity:1,duration:.5})}})}else capT.textContent=P[i].cap[lang];
+    if(!wide.matches){gsap.killTweensOf(wname);if(reduce||first){setWname(i);gsap.set(wname,{opacity:1})}else{gsap.to(wname,{opacity:0,duration:.35,onComplete:function(){setWname(i);gsap.to(wname,{opacity:1,duration:.8,delay:.45})}})}}else setWname(i);
+    var pc=pics[i],im=pc.firstChild;
+    zTop++;pc.style.zIndex=zTop;pc.style.visibility='visible';
+    gsap.killTweensOf([pc,im]);
+    if(reduce||(first===2)){gsap.set([pc,im],{yPercent:0,scale:1});return}
+    gsap.fromTo(pc,{yPercent:-100},{yPercent:0,duration:1.2,ease:'power3.inOut'});
+    gsap.fromTo(im,{yPercent:100,scale:1.12},{yPercent:0,scale:1,duration:1.2,ease:'power3.inOut'});
+    gsap.to(im,{scale:1,duration:2.2,ease:'power2.out'});
+  }
+  /* keyboard on home */
+  doc.addEventListener('keydown',function(e){
+    if(menuOpen){if(e.key==='Escape')closeMenu();return}
+    if(pageOpen){if(e.key==='Escape')closePage();return}
+    if(!wide.matches||!doc.activeElement||!doc.activeElement.closest||!doc.activeElement.closest('#list'))return;
+    if(e.key==='ArrowDown'){e.preventDefault();var n=(cur+1)%P.length;items[n].focus()}
+    if(e.key==='ArrowUp'){e.preventDefault();var m=(cur-1+P.length)%P.length;items[m].focus()}
+  });
+  doc.getElementById('win').addEventListener('click',function(){if(Date.now()-swipeAt<450)return;autoStop();openProject(cur)});
+
+  /* ------------------------------------------------ page overlay */
+  var page=doc.getElementById('page'),slab=doc.getElementById('slab'),pbody=doc.getElementById('pbody'),pin=doc.getElementById('pin');
+  var pageOpen=false,busy=false,curKind=null,curIdx=0,io=null;
+  function esc(s){return s}
+  function figure(src,cls,alt){return '<figure class="fig rv'+(cls?' '+cls:'')+'"><img src="'+I+src+'" alt="'+alt+'" loading="lazy"></figure>'}
+  function buildProject(i){
+    var p=P[i],h='';
+    var meta='<div><small>'+t('type')+'</small><span>'+p.type[lang]+'</span></div>';
+    if(p.year)meta+='<div><small>'+t('year')+'</small><span>'+p.year+'</span></div>';
+    meta+='<div><small>'+t('team')+'</small><span>'+p.team[lang]+'</span></div>';
+    h+='<section class="phero"><p class="kick rv">'+pad(i+1)+' / '+pad(P.length)+'</p><h1 class="rv">'+p.n[lang]+'</h1><div class="meta3 rv">'+meta+'</div></section>';
+    h+='<figure class="pcover rv"><img src="'+I+p.hero+'" alt="'+p.cap[lang]+'"></figure>';
+    if(p.text){
+      h+='<section class="ptext"><h2 class="rv">'+p.h2[lang]+'</h2><div class="tx rv">'+p.text[lang].map(function(s){return '<p>'+s+'</p>'}).join('')+'</div></section>';
+    }else if(p.lede){
+      h+='<section class="ptext"><div></div><div class="tx rv"><p class="lede">'+p.lede[lang]+'</p></div></section>';
+    }else h+='<div style="height:clamp(40px,8vh,90px)"></div>';
+    h+='<section class="grid">';
+    p.g.forEach(function(row){
+      var k=row[0];
+      if(k==='p')h+='<div class="pair">'+figure(row[1],'',p.cap[lang])+figure(row[2],'',p.cap[lang])+'</div>';
+      else h+=figure(row[1],k==='f'?'':k,p.cap[lang]);
+    });
+    h+='</section>';
+    var nx=P[(i+1)%P.length];
+    h+='<a class="pnext rv" href="#" id="pnext"><small>'+t('next')+'</small><span class="big">'+nx.n[lang]+' →</span></a>';
+    return h;
+  }
+  var below=doc.getElementById('below'),mio=null;
+  function fadeWk(){
+    if(wide.matches){[].forEach.call(below.querySelectorAll('.wk-pic'),function(pc){pc.style.removeProperty('--f')});return}
+    var vh=window.innerHeight;
+    [].forEach.call(below.querySelectorAll('.wk-pic'),function(pc){
+      var r=pc.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.max(r.height,1);
+      pc.style.setProperty('--f',Math.min(1,vis/0.75).toFixed(3));
+    });
+  }
+  window.addEventListener('scroll',fadeWk,{passive:true});window.addEventListener('resize',fadeWk);
+  function renderBelow(){
+    var a=A[lang],pr=PR[lang],h='';
+    h+='<section class="sec" id="s-about"><p class="kick rv">'+a.k+'</p><h2 class="statement rv">'+a.h+'</h2><p class="intro rv">'+a.p+'</p></section>';
+    h+='<div class="band rv"><img src="'+I+'bel/bel01.jpg" alt="" loading="lazy"></div>';
+    h+='<section class="sec works-sec" id="s-works"><p class="kick rv">'+t('works')+'</p><div class="works">'+P.map(function(p,i){
+      return '<a class="wk rv" href="#" data-i="'+i+'"><div class="wk-pic"><img src="'+I+p.cover+'" alt="'+p.cap[lang]+'" loading="lazy" style="object-position:'+(p.pos||'50% 50%')+'"><span class="wk-top" role="button" tabindex="0" data-main="'+i+'">'+t('tomain')+'</span><span class="wk-name">'+p.n[lang]+'</span></div><div class="wk-meta"><small>'+[pad(i+1),p.tag[lang],(p.year&&p.year!==p.tag[lang]?p.year:'')].filter(Boolean).join(' · ')+'</small><h3>'+p.n[lang]+'</h3><p>'+p.type[lang]+'</p><b>'+t('view').replace(' →','')+' →</b></div></a>';
+    }).join('')+'</div></section>';
+    h+='<section class="sec"><div class="pr-rows rv" style="margin-top:0">'+a.rows.map(function(r){return '<div class="pr-row"><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'}).join('')+'</div>';
+    h+='<div class="nums rv">'+a.nums.map(function(n){return '<div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'}).join('')+'</div></section>';
+    h+='<section class="sec apr" id="s-approach"><div class="apr-head"><p class="kick rv">'+a.pk+'</p><h2 class="statement rv" style="font-size:clamp(30px,3.8vw,62px)">'+a.ps+'</h2></div><div class="apr-list">'+a.steps.map(function(x,i){return '<article class="ap rv"><div class="ap-n">'+pad(i+1)+'</div><div class="ap-b"><h3>'+x+'</h3><p>'+a.sp[i]+'</p><small>'+a.inc+'</small><ul>'+a.sl[i].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></article>'}).join('')+'<button type="button" class="ap-go rv" data-go="s-contact">'+a.go+'</button></div></section>';
+    h+='<section class="sec" id="s-press"><p class="kick rv">'+pr.k+'</p><div class="rv">'+pr.rows.map(function(r,i){return '<div class="prow'+(i?' soft':'')+'"><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join('')+'</div></section>';
+    h+='<section class="sec" id="s-contact"><p class="kick rv">'+t('ck')+'</p><h2 class="statement rv">'+t('cta')+'</h2>'+
+       '<div class="crow rv"><div><small>'+t('cp')+'</small><span><a href="tel:+79052275202">+7 905 227-52-02</a></span></div><div><small>'+t('cm')+'</small><span class="mails"><a href="mailto:olgaromes@gmail.com">olgaromes@gmail.com</a><a href="mailto:odesign1@yandex.ru">odesign1@yandex.ru</a></span></div><div><small>'+t('ci')+'</small><span><a href="https://www.instagram.com/olgaromes" target="_blank" rel="noopener">@olgaromes</a></span></div><div><small>'+t('cc')+'</small><span>'+t('ccv')+'</span></div></div>'+
+       '<div class="endbar"><span>'+t('rights')+'</span><button type="button" id="toTop">'+t('up')+'</button></div></section>';
+    below.innerHTML=h;
+    [].forEach.call(below.querySelectorAll('.wk'),function(n){n.addEventListener('click',function(e){e.preventDefault();openProject(+n.getAttribute('data-i'))})});
+    [].forEach.call(below.querySelectorAll('.wk-top'),function(bt){
+      function go(e){e.preventDefault();e.stopPropagation();var i=+bt.getAttribute('data-main');autoStop();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){show(i)},reduce?0:650)}
+      bt.addEventListener('click',go);bt.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(e)});
+    });
+    fadeWk();
+    doc.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+    if(mio)mio.disconnect();
+    if(renderBelow.done){[].forEach.call(below.querySelectorAll('.rv'),function(n){n.classList.add('in')});return}
+    renderBelow.done=true;
+    mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');mio.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    [].forEach.call(below.querySelectorAll('.rv'),function(n){mio.observe(n)});
+  }
+  function fill(){
+    pbody.innerHTML=buildProject(curIdx);
+    var nx=doc.getElementById('pnext');
+    if(nx)nx.addEventListener('click',function(e){e.preventDefault();nextProject()});
+    observe();
+  }
+  function observe(){
+    if(io)io.disconnect();
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:page,rootMargin:'0px 0px -6% 0px',threshold:.06});
+    [].forEach.call(pbody.querySelectorAll('.rv'),function(n){io.observe(n)});
+  }
+  function openPage(kind,idx){
+    if(busy||pageOpen)return;busy=true;curKind=kind;curIdx=idx;
+    page.scrollTop=0;fill();
+    page.style.display='block';slab.style.display='block';page.setAttribute('aria-hidden','false');root.style.overflow='hidden';
+    if(reduce){gsap.set([page,slab],{yPercent:0});slab.style.display='none';pageOpen=true;busy=false;return}
+    gsap.fromTo(slab,{yPercent:-101},{yPercent:0,duration:1.2,ease:'power3.inOut'});
+    gsap.fromTo(page,{yPercent:-101},{yPercent:0,duration:1.2,delay:.14,ease:'power3.inOut',onComplete:function(){slab.style.display='none';pageOpen=true;busy=false;doc.getElementById('pclose').focus({preventScroll:true})}});
+  }
+  function closePage(){
+    if(busy||!pageOpen)return;busy=true;
+    function done(){page.style.display='none';page.setAttribute('aria-hidden','true');root.style.overflow='';pageOpen=false;busy=false;pbody.innerHTML=''}
+    if(reduce){done();return}
+    gsap.to(page,{yPercent:-101,duration:1.05,ease:'power3.inOut',onComplete:done});
+  }
+  function nextProject(){
+    if(busy)return;busy=true;
+    gsap.to(pin,{opacity:0,duration:.35,onComplete:function(){
+      curIdx=(curIdx+1)%P.length;page.scrollTop=0;fill();
+      if(wide.matches)show(curIdx,2);
+      gsap.to(pin,{opacity:1,duration:.6,onComplete:function(){busy=false}});
+    }});
+  }
+  function openProject(i){if(i<0)i=0;openPage('project',i)}
+  doc.getElementById('pclose').addEventListener('click',closePage);
+  doc.getElementById('pbrand').addEventListener('click',function(e){e.preventDefault();closePage()});
+  function goTo(id){var el=doc.getElementById(id);if(!el)return;var top=el.getBoundingClientRect().top+window.scrollY,pad=parseFloat(getComputedStyle(el).paddingTop)||0,y=Math.max(top,top+pad-96);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  [].forEach.call(doc.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){goTo(b.getAttribute('data-go'))})});
+  var topbar=doc.querySelector('.top');
+  var lastY=0;
+  function onScroll(){var y=window.scrollY||0,d=y-lastY;topbar.classList.toggle('sc',y>12);topbar.classList.toggle('bone',y>window.innerHeight*.8);
+    if(y<80||d<-6)topbar.classList.remove('hid');else if(d>6)topbar.classList.add('hid');
+    lastY=y}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  doc.querySelector('.top .brand').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+  /* ------------------------------------------------ language */
+  [].forEach.call(doc.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){
+    lang=b.getAttribute('data-lang');try{localStorage.setItem('or2-lang',lang)}catch(e){}
+    labels();
+    if(pageOpen){var st=page.scrollTop;fill();page.scrollTop=st;[].forEach.call(pbody.querySelectorAll('.rv'),function(n){n.classList.add('in')})}
+  })});
+  /* the language buttons live in the header, which sits under the page: let the page bar show them too */
+  labels();
+
+  /* ------------------------------------------------ intro */
+  show(0,reduce?2:1);
+
+  /* ------------------------------------------------ phone: swipe, autoplay, menu */
+  var swipeAt=0,autoOn=false,autoT=null,heroIn=true,menuOpen=false,menuBusy=false;
+  var menu=doc.getElementById('menu');
+  var sx=0,sy=0;
+  win.addEventListener('touchstart',function(e){var q=e.changedTouches[0];sx=q.clientX;sy=q.clientY},{passive:true});
+  win.addEventListener('touchend',function(e){var q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
+    if(wide.matches)return;
+    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){swipeAt=Date.now();autoStop();show(dx<0?(cur+1)%P.length:(cur-1+P.length)%P.length);try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}}
+  },{passive:true});
+  function autoStep(){
+    if(autoT)autoT.kill();
+    autoT=gsap.fromTo(prog,{scaleX:0},{scaleX:1,duration:4.8,ease:'none',onComplete:function(){
+      if(!autoOn)return;
+      if(!pageOpen&&!menuOpen)show((cur+1)%P.length);
+      autoStep();
+    }});
+    if(!heroIn)autoT.pause();
+  }
+  function autoStart(){if(wide.matches||reduce||autoOn)return;autoOn=true;gsap.set(prog,{opacity:1});autoStep()}
+  function autoStop(){autoOn=false;if(autoT){autoT.kill();autoT=null}gsap.to(prog,{opacity:0,duration:.4})}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){heroIn=es[0].isIntersecting;if(autoT){heroIn?autoT.resume():autoT.pause()}},{threshold:.4}).observe(doc.getElementById('home'))}
+  if(wide.addEventListener)wide.addEventListener('change',function(){wide.matches?autoStop():autoStart()});
+  function openMenu(){
+    if(menuBusy||menuOpen||pageOpen)return;menuBusy=true;menuOpen=true;
+    menu.style.display='flex';menu.setAttribute('aria-hidden','false');root.style.overflow='hidden';
+    if(reduce){gsap.set(menu,{yPercent:0});menuBusy=false;return}
+    gsap.fromTo(menu,{yPercent:-101},{yPercent:0,duration:.95,ease:'power3.inOut',onComplete:function(){menuBusy=false}});
+    gsap.fromTo('#menu .mlinks button,#menu .mfoot',{y:22,opacity:0},{y:0,opacity:1,duration:.8,stagger:.07,delay:.45,ease:'power3.out'});
+  }
+  function closeMenu(cb){
+    if(menuBusy||!menuOpen)return;menuBusy=true;
+    function done(){menu.style.display='none';menu.setAttribute('aria-hidden','true');root.style.overflow='';menuOpen=false;menuBusy=false;if(cb)cb()}
+    if(reduce){done();return}
+    gsap.to(menu,{yPercent:-101,duration:.85,ease:'power3.inOut',onComplete:done});
+  }
+  doc.getElementById('menuBtn').addEventListener('click',openMenu);
+  doc.getElementById('menuClose').addEventListener('click',function(){closeMenu()});
+  [].forEach.call(menu.querySelectorAll('[data-mgo]'),function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-mgo');closeMenu(function(){goTo(id)})})});
+  [].forEach.call(menu.querySelectorAll('.mc a'),function(a){a.addEventListener('click',function(){if(a.getAttribute('target')!=='_blank'){}})});
+  autoStart();
+  if(!reduce){
+    var names=[].map.call(doc.querySelectorAll('.item .nm>span'),function(n){return n});
+    gsap.set(names,{yPercent:115});gsap.set(['.item .no','.item .tg','.top','.foot','#cap'],{opacity:0});
+    gsap.to('.top',{opacity:1,duration:1,delay:.3});
+    gsap.to(names,{yPercent:0,duration:1.2,stagger:.09,delay:.35,ease:'power3.out'});
+    gsap.to(['.item .no','.item .tg'],{opacity:1,duration:1,delay:.9,stagger:.05});
+    gsap.to(['.foot','#cap'],{opacity:1,duration:1,delay:1.2});
+  }
+})();
+</script>
+</body>
+</html>
