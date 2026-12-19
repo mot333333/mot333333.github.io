@@ -1,6 +1,6 @@
 window.OLGA_SITE = {
  "version": 1,
- "updated": "2026-12-19T12:00:00.000Z",
+ "updated": "2026-12-19T23:03:57.819Z",
  "projects": [
   {
    "id": "bel",
@@ -599,8 +599,8 @@ window.OLGA_SITE = {
   {
    "year": "",
    "text": {
-    "ru": "Журналы, фестивали и обучение за рубежом: раздел дополним вместе с Ольгой.",
-    "en": "Magazines, festivals and courses abroad: this section will be completed together with Olga."
+    "ru": "Журналы, фестивали и обучение за рубежом: раздел дополним вместе с Ольгой",
+    "en": "Magazines, festivals and courses abroad: this section will be completed together with Olga"
    },
    "link": ""
   }
