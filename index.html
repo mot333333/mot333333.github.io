@@ -449,6 +449,9 @@ html.sp-on .top{background:none!important}
   #upBtn.on{opacity:1;transform:none;pointer-events:auto}
   #upBtn:active{background:var(--ink);color:var(--bone)}
 }
+.note small[hidden]{display:none}
+.plink{border-bottom:1px solid var(--line);transition:border-color .4s ease,color .4s ease}
+.plink:hover{color:var(--accent);border-bottom-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -491,7 +494,7 @@ html.sp-on .top{background:none!important}
     <button type="button" data-mgo="s-contact"><i>04</i><span data-t="contact">Контакты</span></button>
   </nav>
   <div class="mfoot">
-    <div class="mc"><a href="tel:+79052275202">+7 905 227-52-02</a><a href="mailto:olgaromes@gmail.com">olgaromes@gmail.com</a><a href="https://www.instagram.com/olgaromes" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="mc" id="menuContacts"></div>
     <div class="lang" role="group" aria-label="Язык / Language"><button data-lang="ru" aria-pressed="true">RU</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </div>
@@ -511,6 +514,13 @@ html.sp-on .top{background:none!important}
 
 <script src="assets/js/gsap.min.js"></script>
 <script>
+/* Preview inside the admin panel shows the unpublished draft; everybody else gets the published content.js (re-checked every minute). */
+(function(){
+  if(location.hash==='#preview'&&window.parent!==window){try{var d=window.parent.OLGA_DRAFT;if(d){window.OLGA_SITE=d.site;window.OLGA_IMGS=d.images;return}}catch(e){}}
+  document.write('<script src="content.js?v='+Math.floor(Date.now()/60000)+'"><\/script>');
+})();
+</script>
+<script>
 (function(){
   var doc=document,root=doc.documentElement,body=doc.body;
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -525,66 +535,38 @@ html.sp-on .top{background:none!important}
         type:'Type',year:'Year',team:'Team',next:'Next project',cta:'Contact',cp:'Phone',ct:'Telegram',cm:'Email',ci:'Instagram',cc:'City',ccv:'Saint Petersburg',pend:'To be added',ck:'Contact',csub:'Interiors where the history of style meets modern life.',cname:'Olga Romes'}
   };
   /* ------------------------------------------------ projects */
-  var MIR_RU=['Пространство квартиры выглядит элегантно и статусно, но при этом остаётся живым и удобным для повседневной жизни. Неоклассика в сердце Петербурга — это тонкая игра между архитектурным наследием города и легкостью современного ритма. В этом интерьере мотивы архитектуры Феодоровского собора — его плавные арки и ритм сводов — оживают в деталях, становясь естественным продолжением пространства. Мы создавали гармоничную среду, где чистота линий и безупречный порядок дарят чувство спокойствия, позволяя архитектуре не доминировать, а нежно обрамлять вашу жизнь.',
-    'В этом проекте мне хотелось вдохнуть в него едва уловимую душу русского стиля — не через прямолинейные декорации, а через глубокую связь с традицией и осязаемую фактуру. Это проявилось в благородной палитре, где классическая сдержанность встречается с глубокими, согревающими оттенками. Мы использовали теплые, почти храмовые тона: насыщенный марсала и бархатистую вишню. Эти цвета не перегружают пространство, а создают внутри него особый эмоциональный центр, наполняя комнаты ощущением тишины, достоинства и уютной камерности.',
-    'Работая над проектом, я стремилась поймать тот самый неуловимый петербургский свет, который мягко скользит по изгибам арок и замирает в глубине комнат. Мне хотелось, чтобы интерьер ощущался как единое, дышащее полотно: где теплый блеск золотых акцентов встречается с глубиной вишневых нюансов, а ритмичный паркет и изысканные силуэты светильников создают ощущение бесконечной эстетики. Это пространство, где каждый метр пропитан созерцательностью, а современный комфорт вплетен в канву городской истории так деликатно, что грань между домом и великим городом за окном почти стирается.'];
-  var MIR_EN=['The apartment looks elegant and prestigious, yet it stays alive and comfortable for everyday life. Neoclassicism in the heart of Saint Petersburg is a delicate play between the architectural heritage of the city and the lightness of the modern rhythm. In this interior, motifs from the architecture of the Feodorovsky Cathedral, its flowing arches and the rhythm of its vaults, come alive in the details and become a natural continuation of the space. We created a harmonious setting where clean lines and impeccable order bring a sense of calm, letting the architecture not dominate but gently frame your life.',
-    'In this project I wanted to breathe in a barely perceptible soul of the Russian style, not through literal decoration but through a deep bond with tradition and tangible texture. It shows in a noble palette where classical restraint meets deep, warming shades. We used warm, almost temple-like tones: rich marsala and velvety cherry. These colours do not overload the space; they create a special emotional centre inside it and fill the rooms with a sense of quiet, dignity and cosy intimacy.',
-    'While working on the project I tried to catch that elusive Petersburg light that slides softly along the curves of the arches and fades in the depth of the rooms. I wanted the interior to feel like one breathing canvas: where the warm shine of golden accents meets the depth of cherry nuances, and the rhythmic parquet and refined silhouettes of the lights create a feeling of endless aesthetics. It is a space where every metre is steeped in contemplation, and modern comfort is woven into the fabric of the city’s history so delicately that the line between home and the great city outside the window almost disappears.'];
-  var P=[
-   {id:'bel',mat:{ru:'Тёмное дерево балок, панорамное остекление, светлый текстиль, латунные подвесы',en:'Dark timber beams, panoramic glazing, pale textiles, brass pendants'},pal:['#4A3A2E','#D9DAD6','#B9A68D','#B48E57'],tint:'#DDD5C9',pos:'50% 50%',cover:'bel/bel14.jpg',hero:'bel/bel01.jpg',
-    n:{ru:'Белоостров',en:'Beloostrov'},tag:{ru:'2025',en:'2025'},
-    cap:{ru:'Загородный дом в Белоострове',en:'Country house in Beloostrov'},
-    type:{ru:'Загородный дом',en:'Country house'},year:'2025',team:{ru:'Дизайнер: Ольга Ромес · Визуализации: Дарья Дерягина',en:'Design: Olga Romes · Visualisation: Daria Deryagina'},
-    lede:{ru:'Просторный дом с панорамными окнами, деревянными балками и тёплым светом.',en:'A spacious house with panoramic windows, timber beams and warm light.'},
-    g:[['p','bel/bel07.jpg','bel/bel09.jpg'],['f','bel/bel02.jpg'],['l','bel/bel03.jpg'],['r','bel/bel04.jpg'],['f','bel/bel05.jpg'],['l','bel/bel06.jpg'],['r','bel/bel08.jpg'],['p','bel/bel11.jpg','bel/bel12.jpg'],['f','bel/bel10.jpg'],['p','bel/bel13.jpg','bel/bel14.jpg']]},
-   {id:'mir',mat:{ru:'Шалфейные фасады, мрамор с прожилками, розовое стекло, латунь, ёлочка',en:'Sage cabinetry, veined marble, rose glass, brass, herringbone oak'},pal:['#7E8A6C','#E4DFD7','#C58D9C','#AE8A55'],tint:'#DBD8CC',pos:'52% 50%',cover:'mir/mir-kitchen-a.jpg',hero:'mir/mir-kitchen-a.jpg',
-    n:{ru:'ЖК «Мир»',en:'Mir'},tag:{ru:'Неоклассика',en:'Neoclassic'},
-    cap:{ru:'Квартира в ЖК «Мир»',en:'Apartment in the “Mir” residential complex'},
-    type:{ru:'Квартира',en:'Apartment'},year:'',team:{ru:'Дизайнер: Ольга Ромес',en:'Design: Olga Romes'},
-    h2:{ru:'Элегантная классика в ЖК «Мир»',en:'Elegant classic in the “Mir” residential complex'},text:{ru:MIR_RU,en:MIR_EN},
-    g:[['p','mir/mir-living-blue.jpg','mir/mir-living-burgundy.jpg'],['r','mir/mir-entry-a.jpg'],['l','mir/mir-hall-a.jpg'],['r','mir/mir-kitchen-b.jpg'],['l','mir/mir-bedroom-a.jpg'],['r','mir/mir-bedroom-b.jpg'],['p','mir/mir-bath-burgundy.jpg','mir/mir-bath-blue.jpg'],['l','mir/mir-study.jpg'],['p','mir/mir-loggia.jpg','mir/mir-utility.jpg']]},
-   {id:'sc',mat:{ru:'Светлый камень, оливковый бархат, тюль, графитовые акценты',en:'Pale stone, olive velvet, sheer tulle, graphite accents'},pal:['#CEC9C1','#5E6A4D','#9C958C','#393735'],tint:'#DDD8CE',pos:'50% 60%',cover:'sc/sc1.jpg',hero:'sc/sc1.jpg',
-    n:{ru:'Сердце Столицы',en:'Heart of the Capital'},tag:{ru:'',en:''},
-    cap:{ru:'Квартира в ЖК «Сердце Столицы»',en:'Apartment in the “Heart of the Capital” residential complex'},
-    type:{ru:'Квартира',en:'Apartment'},year:'',team:{ru:'Дизайнер: Ольга Ромес',en:'Design: Olga Romes'},
-    g:[['f','sc/sc2.jpg'],['f','sc/sc3.jpg']]},
-   {id:'mb',mat:{ru:'Букле, терракота, медь, тёплое дерево',en:'Bouclé, terracotta, copper, warm wood'},pal:['#D8D0C5','#AD5E3C','#8C6A48','#8B6F66'],tint:'#E1D6CB',pos:'50% 50%',cover:'old/mb1.jpg',hero:'old/mb1.jpg',
-    n:{ru:'Мадонна Бенуа',en:'Madonna Benois'},tag:{ru:'2024',en:'2024'},
-    cap:{ru:'Квартира в ЖК «Мадонна Бенуа»',en:'Apartment in the Madonna Benois residential complex'},
-    type:{ru:'Квартира',en:'Apartment'},year:'2024',team:{ru:'Дизайнер: Ольга Ромес · Визуализации: Дарья Дерягина',en:'Design: Olga Romes · Visualisation: Daria Deryagina'},
-    lede:{ru:'Тёплая палитра, латунь и мягкие линии мебели.',en:'A warm palette, brass and the soft lines of the furniture.'},
-    g:[['f','old/mb2.jpg'],['l','old/mb3.jpg'],['r','old/mb4.jpg']]},
-   {id:'fr',mat:{ru:'Гранатовый бархат, молдинги, панно, латунные бра',en:'Garnet velvet, mouldings, a painted panel, brass sconces'},pal:['#9B2F36','#EAE5DE','#6F7F86','#B5945A'],tint:'#DFD2CA',pos:'50% 50%',cover:'old/fr1.jpg',hero:'old/fr1.jpg',
-    n:{ru:'Фурштатская',en:'Furshtatskaya'},tag:{ru:'2023',en:'2023'},
-    cap:{ru:'Двухуровневая квартира на Фурштатской',en:'Two-level apartment on Furshtatskaya street'},
-    type:{ru:'Квартира',en:'Apartment'},year:'2023',team:{ru:'Дизайнеры: Ольга Ромес, Юлия Марасова · Визуализации: Дарья Дерягина',en:'Design: Olga Romes, Yulia Marasova · Visualisation: Daria Deryagina'},
-    lede:{ru:'Глубокий бордовый, лепнина и хрусталь: классические мотивы в современном прочтении.',en:'Deep burgundy, plasterwork and crystal: classic motifs read in a modern way.'},
-    g:[['f','old/fr2.jpg'],['l','old/fr3.jpg'],['r','old/fr4.jpg'],['f','old/fr5.jpg']]},
-   {id:'id',mat:{ru:'Бирюзовая плитка, золото, графит, орех',en:'Teal tile, gold leaf, graphite, walnut'},pal:['#2F7A77','#B39B5E','#3A3D38','#6D4E36'],tint:'#D5D7CE',pos:'50% 50%',cover:'old/id1.jpg',hero:'old/id1.jpg',
-    n:{ru:'ID Park Pobedy',en:'ID Park Pobedy'},tag:{ru:'2024',en:'2024'},
-    cap:{ru:'Квартира в ID Park Pobedy',en:'Apartment in ID Park Pobedy'},
-    type:{ru:'Квартира',en:'Apartment'},year:'2024',team:{ru:'Дизайнеры: Ольга Ромес, Юлия Марасова · Визуализации: Дарья Дерягина',en:'Design: Olga Romes, Yulia Marasova · Visualisation: Daria Deryagina'},
-    lede:{ru:'Изумрудная плитка, красные фасады и яркие акценты в спокойной оболочке.',en:'Emerald tile, red cabinetry and bright accents in a calm shell.'},
-    g:[['f','old/id2.jpg'],['l','old/id3.jpg'],['r','old/id4.jpg'],['f','old/id5.jpg']]}
-  ];
-
-  var A={
-    ru:{k:'О студии',h:'Интерьеры, в которых история стиля встречается с современной жизнью.',p:'Ольга Ромес — дизайнер интерьеров, основательница и руководитель собственной студии в Санкт-Петербурге. Выпускница Академии имени А. Л. Штиглица, где позже стала старшим преподавателем. В профессии более 12 лет.',
-      rows:[['Взгляд','Глубокий интерес к историческим стилям и их современному прочтению. Исследовательский подход, подкреплённый научными статьями.'],['Стиль','Современный интерьер с изысканными элементами ар-деко. Концепция всегда подстраивается под человека, который в нём живёт.'],['Вдохновение','История стилей и авторский метод, в котором теория сочетается с практикой.']],
-      nums:[['12+','лет в профессии'],['60+','реализованных проектов'],['35–1000','м²: от студий до арт-пространств']],
-      pk:'Подход',ps:'Полный цикл: от первой идеи до готового пространства.',steps:['Разработка концепции','Реализация проекта','Авторский надзор'],inc:'Что входит',go:'Обсудить проект →',
-        sp:['Знакомимся с вами, вашим образом жизни и привычками, изучаем объект. Затем предлагаем стилистику и планировку — так, чтобы вы увидели будущее пространство ещё до начала ремонта.','Превращаем утверждённую концепцию в точную документацию, чтобы каждому подрядчику было понятно, что и как делать. Подбираем материалы, мебель и свет.','Проект живёт на объекте: Ольга приезжает, проверяет работы, подсказывает и вносит корректировки, пока интерьер не будет собран так, как задумано.'],
-        sl:[['Знакомство и техническое задание','Обмеры и планировочные решения','Стилистика и подборка референсов','Визуализации ключевых помещений'],['Рабочие чертежи и схемы','Электрика, освещение, сантехника','Ведомости материалов и отделки','Комплектация мебелью и декором'],['Регулярные выезды на объект','Контроль качества и сроков','Решение вопросов с подрядчиками','Финальная расстановка и декор']]},
-    en:{k:'About',h:'Interiors where the history of style meets modern life.',p:'Olga Romes is an interior designer, the founder and head of her own studio in Saint Petersburg. A graduate of the Stieglitz Academy, where she later became a senior lecturer. More than 12 years in the profession.',
-      rows:[['Point of view','A deep interest in historical styles and their modern reading. A research approach backed by published articles.'],['Style','A contemporary interior with refined art-deco elements. The concept always adapts to the person who will live in it.'],['Inspiration','The history of styles, and an author’s method where theory meets practice.']],
-      nums:[['12+','years in the profession'],['60+','completed projects'],['35–1000','m², from studios to art spaces']],
-      pk:'Approach',ps:'The full cycle: from the first idea to the finished space.',steps:['Concept development','Project realisation','Author supervision'],inc:'What is included',go:'Discuss a project →',
-        sp:['We get to know you, your lifestyle and habits, and study the property. Then we propose the style and layout, so you can see the future space before the renovation begins.','We turn the approved concept into precise documentation, so every contractor knows what to do and how. We select materials, furniture and lighting.','The project comes to life on site: Olga visits, checks the work, advises and makes adjustments until the interior is assembled as intended.'],
-        sl:[['Briefing and technical brief','Measurements and space planning','Style direction and references','Visualisations of key rooms'],['Working drawings and schemes','Electrics, lighting, plumbing','Material and finish schedules','Furnishing and decor selection'],['Regular site visits','Quality and schedule control','Resolving questions with contractors','Final styling and decor']]}
-  };
-  var PR={ru:{k:'Публикации',h:'Публикации',rows:[['2025','Интервью в журнале о дизайне'],['—','Журналы, фестивали и обучение за рубежом: раздел дополним вместе с Ольгой.']]},
-          en:{k:'Press',h:'Press',rows:[['2025','Interview in a design magazine'],['—','Magazines, festivals and courses abroad: this section will be completed together with Olga.']]}};
+  /* All texts, projects and photos live in content.js (edited through /admin). This block only prepares them for the page. */
+  var SITE=window.OLGA_SITE,IMGS=window.OLGA_IMGS||{};
+  if(!SITE){body.innerHTML='<p style="padding:20vh 24px;text-align:center;font-size:18px">Страница не загрузилась. Обновите её, пожалуйста.</p>';return}
+  function U(src){return IMGS[src]||I+src}
+  function mapAll(v,f){if(typeof v==='string')return f(v);if(Array.isArray(v))return v.map(function(x){return mapAll(x,f)});if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=mapAll(v[k],f)});return o}return v}
+  function escH(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  /* empty English text falls back to the Russian one */
+  function bi(v){v=v||{};var r=(v.ru||'').trim(),e=(v.en||'').trim();return {ru:r||e,en:e||r}}
+  function lines(v,re){v=bi(v);function f(x){return x.split(re).map(function(q){return q.trim()}).filter(Boolean)}return {ru:f(v.ru),en:f(v.en)}}
+  function rowsOf(ph){var g=[],i=0;ph=ph||[];while(i<ph.length){var w=ph[i].w;if(w==='half'&&ph[i+1]&&ph[i+1].w==='half'){g.push(['p',ph[i].src,ph[i+1].src]);i+=2}else{g.push([w==='left'?'l':w==='right'?'r':'f',ph[i].src]);i++}}return g}
+  var P=SITE.projects.filter(function(p){return !p.hidden}).map(function(p){
+    var m=bi(p.materials),x=lines(p.text,/\n\s*\n/),l=bi(p.lede);
+    return {id:p.id,n:bi(p.name),cap:bi((p.title&&(p.title.ru||p.title.en))?p.title:p.name),type:bi(p.type),year:(p.year||'').trim(),tag:bi(p.style),team:bi(p.team),mat:m.ru?m:null,pal:p.colors||[],tint:p.tint||'#E9E4DA',
+      pos:p.coverPos||'50% 50%',cover:p.cover,hero:p.hero||p.cover,lede:l.ru?l:null,h2:bi(p.textTitle),text:x.ru.length?x:null,g:rowsOf(p.photos)};
+  });
+  var HP=mapAll(P,escH); /* same projects, safe to put into HTML */
+  var A={},PR={},CT=mapAll(SITE.contacts,escH);CT.city=bi(CT.city);
+  ['ru','en'].forEach(function(L){
+    var a=mapAll(SITE.about,escH),ru=L==='ru';function b(v){return bi(v)[L]}
+    A[L]={k:T[L].about,h:b(a.statement),p:b(a.intro),photo:a.photo,
+      rows:a.views.map(function(r){return [b(r.title),b(r.text)]}),nums:a.numbers.map(function(r){return [r.value,b(r.label)]}),
+      pk:ru?'Подход':'Approach',ps:b(a.approach),inc:ru?'Что входит':'What is included',go:ru?'Обсудить проект →':'Discuss a project →',
+      steps:a.steps.map(function(r){return b(r.title)}),sp:a.steps.map(function(r){return b(r.text)}),sl:a.steps.map(function(r){return lines(r.list,/\n/)[L]})};
+    PR[L]={k:T[L].press,rows:mapAll(SITE.press,escH).map(function(r){return [r.year||'—',b(r.text),/^https?:\/\//i.test(r.link||'')?r.link:'']}).filter(function(r){return r[1]})};
+    T[L].ccv=T[L].foot2=bi(SITE.contacts.city)[L];
+  });
+  function telHref(x){return 'tel:'+String(x).replace(/[^+\d]/g,'')}
+  function at(x){return String(x||'').trim().replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i,'').replace(/^@/,'').replace(/[\/?].*$/,'')}
+  (function(){var h='';if(CT.phone)h+='<a href="'+telHref(CT.phone)+'">'+CT.phone+'</a>';(CT.emails||[]).slice(0,1).forEach(function(m){if(m)h+='<a href="mailto:'+m+'">'+m+'</a>'});
+    if(at(CT.telegram))h+='<a href="https://t.me/'+at(CT.telegram)+'" target="_blank" rel="noopener">Telegram</a>';
+    if(at(CT.instagram))h+='<a href="https://www.instagram.com/'+at(CT.instagram)+'" target="_blank" rel="noopener">Instagram</a>';
+    doc.getElementById('menuContacts').innerHTML=h})();
   var lang='ru';
   try{var sv=localStorage.getItem('or2-lang');if(sv==='en')lang='en'}catch(e){}
   function t(k){return T[lang][k]}
@@ -596,12 +578,12 @@ html.sp-on .top{background:none!important}
   P.forEach(function(p,i){
     var li=doc.createElement('li'),b=doc.createElement('button');
     b.className='item';b.type='button';
-    b.innerHTML='<span class="no">'+pad(i+1)+'</span><span class="nm"><span></span></span><span class="ty"></span><span class="tg"></span><span class="mpic"><img alt="" loading="lazy" src="'+I+p.cover+'" style="object-position:'+p.pos+'"></span>';
+    b.innerHTML='<span class="no">'+pad(i+1)+'</span><span class="nm"><span></span></span><span class="ty"></span><span class="tg"></span><span class="mpic"><img alt="" loading="lazy" src="'+U(p.cover)+'" style="object-position:'+p.pos+'"></span>';
     li.appendChild(b);list.appendChild(li);items.push(b);
     b.addEventListener('mouseenter',function(){if(wide.matches)show(i)});
     b.addEventListener('focus',function(){if(wide.matches)show(i)});
     b.addEventListener('click',function(){autoStop();if(!wide.matches&&i!==cur){show(i);return}openProject(i)});
-    var pc=doc.createElement('div');pc.className='pic';var im=doc.createElement('img');im.alt=p.cap.ru;im.src=I+p.cover;im.style.objectPosition=p.pos;
+    var pc=doc.createElement('div');pc.className='pic';var im=doc.createElement('img');im.alt=p.cap.ru;im.src=U(p.cover);im.style.objectPosition=p.pos;
     if(i>0)im.loading='lazy';pc.appendChild(im);pc.style.visibility='hidden';win.appendChild(pc);pics.push(pc);
   });
   var prog=doc.createElement('i');prog.className='prog';win.appendChild(prog);
@@ -610,13 +592,13 @@ html.sp-on .top{background:none!important}
   function swHTML(p){return '<span class="sw" aria-hidden="true">'+(p.pal||[]).map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'}
   function setNote(i){
     var p=P[i];doc.getElementById('figNo').textContent=t('fig')+' '+pad(i+1);
-    doc.getElementById('noteT').textContent=p.mat?p.mat[lang]:'';
+    doc.getElementById('noteT').textContent=p.mat?p.mat[lang]:'';doc.querySelector('#note small').hidden=!p.mat;
     doc.getElementById('noteSw').innerHTML=(p.pal||[]).map(function(c){return '<i style="background:'+c+'" title="'+c+'"></i>'}).join('');
   }
   function labels(){
     P.forEach(function(p,i){var b=items[i];b.querySelector('.nm>span').textContent=p.n[lang];b.querySelector('.tg').textContent=p.year||'—';b.querySelector('.ty').textContent=p.type[lang];b.querySelector('.mpic img').alt=p.cap[lang]});
     if(cur>=0){capT.textContent=P[cur].cap[lang];setWname(cur);setNote(cur)}
-    var ys=P.map(function(p){return +p.year}).filter(Boolean);doc.getElementById('idxYears').textContent=Math.min.apply(0,ys)+' — '+Math.max.apply(0,ys)+'  ·  '+pad(P.length);
+    var ys=P.map(function(p){return +p.year}).filter(Boolean);var y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);doc.getElementById('idxYears').textContent=(ys.length?(y0===y1?y0:y0+' — '+y1)+'  ·  ':'')+pad(P.length);
     [].forEach.call(doc.querySelectorAll('[data-t]'),function(e){e.textContent=t(e.getAttribute('data-t'))});
     doc.getElementById('capB').innerHTML='<span>'+t('view').replace(/\s*→\s*$/,'')+'</span><i aria-hidden="true">→</i>';doc.getElementById('capB').classList.add('cta');
     root.lang=lang;
@@ -656,16 +638,16 @@ html.sp-on .top{background:none!important}
   var page=doc.getElementById('page'),slab=doc.getElementById('slab'),pbody=doc.getElementById('pbody'),pin=doc.getElementById('pin');
   var pageOpen=false,busy=false,curKind=null,curIdx=0,io=null;
   function esc(s){return s}
-  function figure(src,cls,alt){return '<figure class="fig rv'+(cls?' '+cls:'')+'"><img src="'+I+src+'" alt="'+alt+'" loading="lazy"></figure>'}
+  function figure(src,cls,alt){return '<figure class="fig rv'+(cls?' '+cls:'')+'"><img src="'+U(src)+'" alt="'+alt+'" loading="lazy"></figure>'}
   function buildProject(i){
-    var p=P[i],h='';
-    var meta='<div><small>'+t('type')+'</small><span>'+p.type[lang]+'</span></div>';
+    var P=HP,p=P[i],h='';
+    var meta=p.type[lang]?'<div><small>'+t('type')+'</small><span>'+p.type[lang]+'</span></div>':'';
     if(p.year)meta+='<div><small>'+t('year')+'</small><span>'+p.year+'</span></div>';
-    meta+='<div><small>'+t('team')+'</small><span>'+p.team[lang]+'</span></div>';
+    if(p.team[lang])meta+='<div><small>'+t('team')+'</small><span>'+p.team[lang]+'</span></div>';
     h+='<section class="phero"><p class="kick rv">'+pad(i+1)+' / '+pad(P.length)+'</p><h1 class="rv">'+p.n[lang]+'</h1><div class="meta3 rv">'+meta+'</div>'+(p.mat?'<div class="pmat rv"><small>'+t('mat')+'</small><p>'+p.mat[lang]+'</p>'+swHTML(p)+'</div>':'')+'</section>';
-    h+='<figure class="pcover rv"><img src="'+I+p.hero+'" alt="'+p.cap[lang]+'"></figure>';
+    h+='<figure class="pcover rv"><img src="'+U(p.hero)+'" alt="'+p.cap[lang]+'"></figure>';
     if(p.text){
-      h+='<section class="ptext"><h2 class="rv">'+p.h2[lang]+'</h2><div class="tx rv">'+p.text[lang].map(function(s){return '<p>'+s+'</p>'}).join('')+'</div></section>';
+      h+='<section class="ptext">'+(p.h2[lang]?'<h2 class="rv">'+p.h2[lang]+'</h2>':'<div></div>')+'<div class="tx rv">'+p.text[lang].map(function(s){return '<p>'+s+'</p>'}).join('')+'</div></section>';
     }else if(p.lede){
       h+='<section class="ptext"><div></div><div class="tx rv"><p class="lede">'+p.lede[lang]+'</p></div></section>';
     }else h+='<div style="height:clamp(40px,8vh,90px)"></div>';
@@ -691,11 +673,11 @@ html.sp-on .top{background:none!important}
   }
   window.addEventListener('scroll',fadeWk,{passive:true});window.addEventListener('resize',fadeWk);
   function renderBelow(){
-    var a=A[lang],pr=PR[lang],h='';
+    var P=HP,a=A[lang],pr=PR[lang],h='';
     h+='<section class="sec" id="s-about"><p class="kick rv">'+a.k+'</p><h2 class="statement rv">'+a.h+'</h2><p class="intro rv">'+a.p+'</p></section>';
-    h+='<div class="band rv"><img src="'+I+'bel/bel01.jpg" alt="" loading="lazy"></div>';
+    h+='<div class="band rv"><img src="'+U(a.photo)+'" alt="" loading="lazy"></div>';
     h+='<section class="sec works-sec" id="s-works"><p class="kick rv">'+t('works')+'</p><div class="works">'+P.map(function(p,i){
-      return '<a class="wk rv" href="#" data-i="'+i+'"><div class="wk-plate"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><div class="wk-pic"><img src="'+I+p.cover+'" alt="'+p.cap[lang]+'" loading="lazy" style="object-position:'+(p.pos||'50% 50%')+'"><span class="wk-top" role="button" tabindex="0" data-main="'+i+'">'+t('tomain')+'</span><span class="wk-name">'+p.n[lang]+'</span></div></div>'+
+      return '<a class="wk rv" href="#" data-i="'+i+'"><div class="wk-plate"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><div class="wk-pic"><img src="'+U(p.cover)+'" alt="'+p.cap[lang]+'" loading="lazy" style="object-position:'+(p.pos||'50% 50%')+'"><span class="wk-top" role="button" tabindex="0" data-main="'+i+'">'+t('tomain')+'</span><span class="wk-name">'+p.n[lang]+'</span></div></div>'+
         '<div class="wk-meta"><div class="wk-head"><span class="figno">'+t('fig')+' '+pad(i+1)+'</span><span>'+pad(i+1)+' / '+pad(P.length)+'</span></div>'+
         '<h3>'+p.n[lang]+'</h3><p class="wk-type">'+[p.type[lang],p.year].filter(Boolean).join(' · ')+'</p>'+
         (p.mat?'<div class="wk-note"><small>'+t('mat')+'</small><p>'+p.mat[lang]+'</p>'+swHTML(p)+'</div>':'')+
@@ -704,14 +686,15 @@ html.sp-on .top{background:none!important}
     h+='<section class="sec"><div class="pr-rows rv" style="margin-top:0">'+a.rows.map(function(r){return '<div class="pr-row"><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'}).join('')+'</div>';
     h+='<div class="nums rv">'+a.nums.map(function(n){return '<div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'}).join('')+'</div></section>';
     h+='<section class="sec apr" id="s-approach"><div class="apr-head"><p class="kick rv">'+a.pk+'</p><h2 class="statement rv" style="font-size:clamp(30px,3.8vw,62px)">'+a.ps+'</h2></div><div class="apr-list">'+a.steps.map(function(x,i){return '<article class="ap rv"><div class="ap-n">'+pad(i+1)+'</div><div class="ap-b"><h3>'+x+'</h3><p>'+a.sp[i]+'</p><small>'+a.inc+'</small><ul>'+a.sl[i].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div></article>'}).join('')+'<button type="button" class="ap-go rv" data-go="s-contact">'+a.go+'</button></div></section>';
-    h+='<section class="sec" id="s-press"><p class="kick rv">'+pr.k+'</p><div class="rv">'+pr.rows.map(function(r,i){return '<div class="prow'+(i?' soft':'')+'"><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join('')+'</div></section>';
+    h+='<section class="sec" id="s-press"><p class="kick rv">'+pr.k+'</p><div class="rv">'+pr.rows.map(function(r,i){return '<div class="prow'+(r[0]==='—'?' soft':'')+'"><b>'+r[0]+'</b><p>'+(r[2]?'<a class="plink" href="'+r[2]+'" target="_blank" rel="noopener">'+r[1]+' ↗</a>':r[1])+'</p></div>'}).join('')+'</div></section>';
     var cl=function(lbl,val){return '<div class="ct-row"><dt>'+lbl+'</dt><dd>'+val+'</dd></div>'};
     h+='<section class="sec colophon" id="s-contact"><div class="co-head rv"><span>'+t('rights')+'</span><span>'+t('ccv')+'</span></div>'+
        '<div class="co-grid"><div class="co-left"><h2 class="statement rv">'+t('cta')+'</h2></div>'+
        '<dl class="ct rv">'+
-         cl(t('cp'),'<a href="tel:+79052275202">+7 905 227-52-02</a>')+
-         cl(t('cm'),'<a href="mailto:olgaromes@gmail.com">olgaromes@gmail.com</a><a href="mailto:odesign1@yandex.ru">odesign1@yandex.ru</a>')+
-         cl(t('ci'),'<a href="https://www.instagram.com/olgaromes" target="_blank" rel="noopener">@olgaromes</a>')+
+         (CT.phone?cl(t('cp'),'<a href="'+telHref(CT.phone)+'">'+CT.phone+'</a>'):'')+
+         ((CT.emails||[]).filter(Boolean).length?cl(t('cm'),CT.emails.filter(Boolean).map(function(m){return '<a href="mailto:'+m+'">'+m+'</a>'}).join('')):'')+
+         (at(CT.telegram)?cl(t('ct'),'<a href="https://t.me/'+at(CT.telegram)+'" target="_blank" rel="noopener">@'+at(CT.telegram)+'</a>'):'')+
+         (at(CT.instagram)?cl(t('ci'),'<a href="https://www.instagram.com/'+at(CT.instagram)+'" target="_blank" rel="noopener">@'+at(CT.instagram)+'</a>'):'')+
          cl(t('cc'),'<span>'+t('ccv')+'</span>')+
        '</dl></div>'+
        '<div class="co-foot"><span>© '+new Date().getFullYear()+' '+t('cname')+'</span><span class="co-mid">'+t('rights').split(' · ').pop()+' · '+t('ccv')+'</span><button type="button" id="toTop">'+t('up')+'</button></div></section>';
