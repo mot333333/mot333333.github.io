@@ -1,6 +1,6 @@
 window.OLGA_SITE = {
  "version": 1,
- "updated": "2026-12-19T23:03:57.819Z",
+ "updated": "2026-12-22T13:40:29.811Z",
  "projects": [
   {
    "id": "bel",
@@ -271,7 +271,7 @@ window.OLGA_SITE = {
   },
   {
    "id": "mb",
-   "hidden": false,
+   "hidden": true,
    "name": {
     "ru": "Мадонна Бенуа",
     "en": "Madonna Benois"
@@ -336,7 +336,7 @@ window.OLGA_SITE = {
   },
   {
    "id": "fr",
-   "hidden": false,
+   "hidden": true,
    "name": {
     "ru": "Фурштатская",
     "en": "Furshtatskaya"
@@ -405,7 +405,7 @@ window.OLGA_SITE = {
   },
   {
    "id": "id",
-   "hidden": false,
+   "hidden": true,
    "name": {
     "ru": "ID Park Pobedy",
     "en": "ID Park Pobedy"
