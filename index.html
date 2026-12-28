@@ -731,7 +731,7 @@ html.sp-on .top{background:none!important}
   function openPage(kind,idx){
     if(busy||pageOpen)return;busy=true;curKind=kind;curIdx=idx;
     page.scrollTop=0;fill();
-    page.style.display='block';slab.style.display='block';page.setAttribute('aria-hidden','false');root.style.overflow='hidden';
+    page.style.display='block';slab.style.display='block';page.setAttribute('aria-hidden','false');root.style.overflow='hidden';page.scrollTop=0;
     if(reduce){gsap.set([page,slab],{yPercent:0});slab.style.display='none';pageOpen=true;busy=false;return}
     gsap.fromTo(slab,{yPercent:-101},{yPercent:0,duration:1.2,ease:'power3.inOut'});
     gsap.fromTo(page,{yPercent:-101},{yPercent:0,duration:1.2,delay:.14,ease:'power3.inOut',onComplete:function(){slab.style.display='none';pageOpen=true;busy=false;doc.getElementById('pclose').focus({preventScroll:true})}});
