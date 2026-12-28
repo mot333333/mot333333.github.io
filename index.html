@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ольга Ромес — интерьерный дизайн</title>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Ольга Ромес — интерьерный дизайнер. Избранные проекты.">
 <style>
 /* Redesign (Dec 2026): an architecture-journal index. Limestone paper, deep ink, one aged-bronze accent. Left: an editorial index of projects on hairline rules. Right: a framed plate with crop marks, a figure caption and a material note + palette that change with the selected project. Gentle cross-dissolve between plates. */
@@ -392,6 +394,9 @@ body{--pagebg:var(--tint);--pagebg:color-mix(in srgb,var(--tint),var(--bone) cal
 .ct a:hover,.ct a:focus-visible{background-size:100% 1px;color:var(--accent)}
 .co-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;border-top:1px solid var(--ink);padding:20px 0 30px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-variant-numeric:lining-nums}
 .co-foot .co-mid{text-align:center}
+.co-foot .co-by{grid-column:1/-1;text-align:center;padding-top:6px}
+.co-foot .co-by a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.co-foot .co-by a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .co-foot button{justify-self:end;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 3px;cursor:pointer;white-space:nowrap}
 .co-foot button:hover{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:899px){
@@ -697,7 +702,7 @@ html.sp-on .top{background:none!important}
          (at(CT.instagram)?cl(t('ci'),'<a href="https://www.instagram.com/'+at(CT.instagram)+'" target="_blank" rel="noopener">@'+at(CT.instagram)+'</a>'):'')+
          cl(t('cc'),'<span>'+t('ccv')+'</span>')+
        '</dl></div>'+
-       '<div class="co-foot"><span>© '+new Date().getFullYear()+' '+t('cname')+'</span><span class="co-mid">'+t('rights').split(' · ').pop()+' · '+t('ccv')+'</span><button type="button" id="toTop">'+t('up')+'</button></div></section>';
+       '<div class="co-foot"><span>© '+new Date().getFullYear()+' '+t('cname')+'</span><span class="co-mid">'+t('rights').split(' · ').pop()+' · '+t('ccv')+'</span><button type="button" id="toTop">'+t('up')+'</button><span class="co-by">'+(lang==='en'?'Website by ':'Дизайн и разработка сайта — ')+'<a href="https://t.me/amirm0te" target="_blank" rel="noopener">MOTE</a></span></div></section>';
     below.innerHTML=h;
     [].forEach.call(below.querySelectorAll('.wk'),function(n){n.addEventListener('click',function(e){e.preventDefault();openProject(+n.getAttribute('data-i'))})});
     [].forEach.call(below.querySelectorAll('.wk-top'),function(bt){
