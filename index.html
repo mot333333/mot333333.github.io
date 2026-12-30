@@ -703,7 +703,7 @@ html.sp-on .top{background:none!important}
          (at(CT.instagram)?cl(t('ci'),'<a href="https://www.instagram.com/'+at(CT.instagram)+'" target="_blank" rel="noopener">@'+at(CT.instagram)+'</a>'):'')+
          cl(t('cc'),'<span>'+t('ccv')+'</span>')+
        '</dl></div>'+
-       '<div class="co-foot"><span>© '+new Date().getFullYear()+' '+t('cname')+'</span><span class="co-mid">'+t('rights').split(' · ').pop()+' · '+t('ccv')+'</span><button type="button" id="toTop">'+t('up')+'</button><span class="co-by">'+(lang==='en'?'Website by ':'Дизайн и разработка сайта — ')+'<a href="https://t.me/amirm0te" target="_blank" rel="noopener">MOTE</a></span></div></section>';
+       '<div class="co-foot"><span>© '+new Date().getFullYear()+' '+t('cname')+'</span><span class="co-mid">'+t('rights').split(' · ').pop()+' · '+t('ccv')+'</span><button type="button" id="toTop">'+t('up')+'</button><span class="co-by">'+(lang==='en'?'Website by ':'Дизайн и разработка сайта — ')+'<a href="https://t.me/amirm0te" target="_blank" rel="noopener">MOTE</a></span><span class="co-by"><a href="privacy.html">'+(lang==='en'?'Privacy policy':'Политика конфиденциальности')+'</a></span></div></section>';
     below.innerHTML=h;
     [].forEach.call(below.querySelectorAll('.wk'),function(n){n.addEventListener('click',function(e){e.preventDefault();openProject(+n.getAttribute('data-i'))})});
     [].forEach.call(below.querySelectorAll('.wk-top'),function(bt){
